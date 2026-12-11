@@ -1,0 +1,6 @@
+Method,Minority Recall,F1-Score,AUC-ROC
+Before Balancing,1,1,1
+Under-Sampling,1,0.991071429,1
+Over-Sampling,1,0.991071429,1
+SMOTE,1,0.991071429,0.999988864
+ADASYN,1,0.991071429,0.999988864
