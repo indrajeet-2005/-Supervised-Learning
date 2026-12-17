@@ -1,0 +1,52 @@
+Message Intelligence System
+
+Theory Notes and Project Summary
+
+1. Conditional Probability
+Conditional probability tells us how likely something is when we already know that another event has happened. It is
+written as P(A|B) = P(A ˙ B) / P(B), provided P(B) is greater than zero.
+
+2. Bayes’ Theorem
+Bayes’ Theorem updates a probability after new information is observed: P(A|B) = P(B|A) × P(A) / P(B). For this
+project, it helps explain how a classifier estimates whether a message is spam after looking at its features.
+
+3. Naive Bayes
+Naive Bayes assumes that the input features are conditionally independent once the class is known. Gaussian
+Naive Bayes also assumes that each numerical feature is approximately normally distributed within each class.
+These assumptions make the method simple and fast, but they may not fit every dataset.
+
+4. K-Nearest Neighbors
+KNN compares a new record with the labelled records in the training set. It finds the K closest neighbours and
+predicts the class that appears most often. Since it relies on distances, feature scaling is important.
+
+5. Support Vector Machine
+SVM looks for a boundary that separates the classes while keeping the margin as wide as possible. The training
+records closest to this boundary are called support vectors. A linear kernel uses a straight boundary, while an RBF
+kernel can model a more flexible boundary.
+
+6. How the methods differ
+KNN bases its decision on nearby examples. Naive Bayes uses class probabilities. SVM chooses a separating
+boundary. KNN is easy to explain through its neighbours, Naive Bayes is quick and probabilistic, and SVM can work
+well when the separation is more complex.
+
+7. Dataset and preparation
+The supplied Excel file contains 5,200 records and 16 columns. I used `spam_label` as the target, where 0 means
+Legitimate and 1 means Spam. Twelve numerical features were used as inputs. I left out the ID, raw message text,
+and raw timestamp. Missing numerical values were filled with the median, and the features were standardized inside
+the model pipelines.
+
+8. How I evaluated the models
+I used a stratified 80/20 train-test split with random_state=42. Accuracy shows the overall proportion of correct
+predictions. Precision tells us how many messages predicted as spam really were spam. Recall tells us how much
+of the actual spam was found. F1-score balances precision and recall.
+
+9. What the results show
+On this test split, KNN with K=5, Linear SVM, RBF SVM, and Gaussian Naive Bayes each achieved 100% accuracy,
+precision, recall, and F1-score. That is a very strong result for a single split, so it needs careful checking. Some
+engineered features may be closely related to the target. I would check for target leakage and test the models on
+independent, newer data before using them outside this assignment.
+
+10. Final recommendation
+For now, I would treat these models as candidates for more testing rather than immediately deploying one. The final
+choice should consider prediction speed, ease of explanation, probability calibration, and the cost of mistakes. A
+real message filter should also allow uncertain cases to be reviewed by a person
